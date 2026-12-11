@@ -1,0 +1,472 @@
+"use client";
+
+import { Button } from "@base-ui/react";
+import { Dialog } from "@base-ui/react/dialog";
+import { Input } from "@base-ui/react/input";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Glide from "@/components/ui/glide";
+import Scroller from "@/components/ui/scroller";
+import {
+	LongArrowDownLeftSolid,
+	NavArrowLeft,
+	NavArrowRight,
+	Search,
+} from "@/icons";
+import { SWATCH, swatchStyle } from "@/utils/colors";
+import {
+	CATEGORY_LABELS,
+	categoryOrder,
+	filterSearchResults,
+	groupByCategory,
+	loadSearchIndex,
+	type SearchCategory,
+	type SearchIndex,
+	type SearchItem,
+	searchCategories,
+} from "@/utils/search-data";
+import Match from "./match";
+
+interface SearchDialogProps {
+	open: boolean;
+	onClose: () => void;
+}
+
+const LABEL = "px:3 py:1 c:ink/60 fs:xs fw:500";
+
+export function SearchDialog({ open, onClose }: SearchDialogProps) {
+	const router = useRouter();
+	const [query, setQuery] = useState("");
+	const [category, setCategory] = useState<SearchCategory | null>(null);
+	const [selectedIndex, setSelectedIndex] = useState(0);
+	const [copiedColor, setCopiedColor] = useState<string | null>(null);
+	const [index, setIndex] = useState<SearchIndex | null>(null);
+	const inputRef = useRef<HTMLInputElement>(null);
+	const listRef = useRef<HTMLDivElement>(null);
+
+	// the navbar starts the fetch on hover or focus; opening loads it otherwise, and retries a failure
+	useEffect(() => {
+		if (index || !open) return;
+		let live = true;
+		loadSearchIndex().then(
+			(loaded) => live && setIndex(loaded),
+			() => {},
+		);
+		return () => {
+			live = false;
+		};
+	}, [index, open]);
+
+	const categories = useMemo(() => searchCategories(index), [index]);
+
+	const searching = query.trim() !== "";
+	const browsing = !searching && !category;
+
+	// inside a category, typing searches its pages only
+	const results = useMemo(() => {
+		const found = filterSearchResults(query, index);
+		if (!category) return found;
+		const paths = new Set(category.pages.map((page) => page.path));
+		return found.filter((item) => paths.has(item.path.split("#")[0]));
+	}, [query, index, category]);
+
+	const groupedResults = useMemo(() => groupByCategory(results), [results]);
+	const order = useMemo(() => categoryOrder(query), [query]);
+
+	// what the arrow keys walk through, in the order it is drawn
+	const rows: (SearchItem | SearchCategory)[] = useMemo(() => {
+		if (browsing) return categories;
+		if (!searching && category) return category.pages;
+		return order.flatMap((group) => groupedResults[group] ?? []);
+	}, [browsing, searching, category, categories, groupedResults, order]);
+
+	const reset = useCallback(() => {
+		setQuery("");
+		setCategory(null);
+		setSelectedIndex(0);
+		setCopiedColor(null);
+	}, []);
+
+	useEffect(() => {
+		if (open) {
+			reset();
+			setTimeout(() => inputRef.current?.focus(), 50);
+		}
+	}, [open, reset]);
+
+	const copy = useCallback((item: SearchItem) => {
+		if (!item.color) return;
+		void navigator.clipboard.writeText(item.color.toUpperCase());
+		setCopiedColor(item.title);
+		setTimeout(() => setCopiedColor(null), 1500);
+	}, []);
+
+	const enter = useCallback((next: SearchCategory) => {
+		setCategory(next);
+		setQuery("");
+		setSelectedIndex(0);
+		inputRef.current?.focus();
+	}, []);
+
+	const leave = useCallback(() => {
+		if (!category) return;
+		const at = categories.indexOf(category);
+		setCategory(null);
+		setQuery("");
+		setSelectedIndex(Math.max(at, 0));
+		inputRef.current?.focus();
+	}, [category, categories]);
+
+	const choose = useCallback(
+		(row: SearchItem | SearchCategory) => {
+			if ("pages" in row) return enter(row);
+			if (row.category === "colors") return copy(row);
+			router.push(row.path);
+			onClose();
+		},
+		[enter, copy, router, onClose],
+	);
+
+	const current = rows[selectedIndex];
+	const onSwatch =
+		searching && !!current && "color" in current && !!current.color;
+
+	const handleKeyDown = useCallback(
+		(e: React.KeyboardEvent) => {
+			switch (e.key) {
+				case "ArrowDown":
+				case "ArrowUp": {
+					e.preventDefault();
+					const next = step(listRef.current, selectedIndex, e.key);
+					setSelectedIndex(
+						next ??
+							Math.min(
+								Math.max(selectedIndex + (e.key === "ArrowDown" ? 1 : -1), 0),
+								rows.length - 1,
+							),
+					);
+					break;
+				}
+				case "ArrowRight":
+					if (onSwatch) {
+						e.preventDefault();
+						setSelectedIndex(
+							step(listRef.current, selectedIndex, e.key) ?? selectedIndex,
+						);
+					} else if (browsing) {
+						e.preventDefault();
+						const row = rows[selectedIndex];
+						if (row && "pages" in row) enter(row);
+					}
+					break;
+				case "ArrowLeft":
+					if (onSwatch) {
+						e.preventDefault();
+						setSelectedIndex(
+							step(listRef.current, selectedIndex, e.key) ?? selectedIndex,
+						);
+					} else if (category && !searching) {
+						e.preventDefault();
+						leave();
+					}
+					break;
+				case "Backspace":
+					if (category && query === "") {
+						e.preventDefault();
+						leave();
+					}
+					break;
+				case "Enter": {
+					e.preventDefault();
+					const row = rows[selectedIndex];
+					if (row) choose(row);
+					break;
+				}
+				case "a":
+					// select-all belongs to the field, not to the page behind the dialog
+					if ((e.ctrlKey || e.metaKey) && e.target !== inputRef.current) {
+						e.preventDefault();
+						inputRef.current?.focus();
+						inputRef.current?.select();
+					}
+					break;
+				case "Escape":
+					e.preventDefault();
+					onClose();
+					break;
+			}
+		},
+		[
+			rows,
+			selectedIndex,
+			onSwatch,
+			browsing,
+			category,
+			searching,
+			query,
+			enter,
+			leave,
+			choose,
+			onClose,
+		],
+	);
+
+	useEffect(() => {
+		if (listRef.current && rows.length > 0) {
+			const items = listRef.current.querySelectorAll("[data-search-item]");
+			const selected = items[selectedIndex] as HTMLElement | undefined;
+			selected?.scrollIntoView({ block: "nearest" });
+		}
+	}, [selectedIndex, rows.length]);
+
+	// the selected row's fill is the Glide behind the list, so it slides between rows
+	const rowClass =
+		"p:r d:f b:0 ai:c g:3 w:100% px:3 py:2 br:lg ta:l c:p bg:transparent";
+
+	let rowIndex = -1;
+	const row = (
+		item: SearchItem,
+		{ description }: { description: boolean } = { description: true },
+	) => {
+		rowIndex++;
+		const current = rowIndex;
+		const selected = selectedIndex === current;
+		return (
+			<Button
+				key={`${item.path}-${item.title}`}
+				data-search-item
+				type="button"
+				onClick={() => {
+					setSelectedIndex(current);
+					choose(item);
+				}}
+				onMouseEnter={() => setSelectedIndex(current)}
+				data-selected={selected || undefined}
+				className={rowClass}
+			>
+				<span className="d:f f:1 min-w:0 ai:b g:3">
+					<span className="fs:0 c:ink fs:sm ws:nw">
+						<Match text={item.title} query={query} />
+					</span>
+					{description && item.description && (
+						<span className="o:h c:ink/60 fs:xs to:e ws:nw">
+							{item.description}
+						</span>
+					)}
+				</span>
+				{selected && (
+					<LongArrowDownLeftSolid className="fs:0 w:4 h:4 c:ink/50" />
+				)}
+			</Button>
+		);
+	};
+
+	return (
+		<Dialog.Root open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
+			<Dialog.Portal>
+				<Dialog.Backdrop className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none p:f zi:10 t:0 l:0 r:0 b:0 bg:black/40 bf-b:sm" />
+				<div className="d:f p:f zi:10 t:0 l:0 r:0 b:0 ai:fs jc:c pe:none @md:pt:24">
+					<Dialog.Popup
+						data-chrome
+						aria-label="Search"
+						className="tp:o tdu:150 ttf:eo opening:o:0 closing:o:0 @prm:tp:none d:f fd:c o:h w:100% h:dvh bg:page pe:auto @md:w:144 @md:max-w:calc(100vw-4rem) @md:h:auto @md:max-h:66 @md:p:1 @md:bg:hover @md:bc:border @md:bw:1 @md:br:xl"
+						onKeyDown={handleKeyDown}
+					>
+						<div className="d:f fs:0 ai:c g:2 px:4 h:12 bc:border bbw:1 @md:h:9 @md:px:3 @md:bbw:0">
+							<Search className="fs:0 w:5 h:5 c:ink/60" />
+							{category && (
+								<Button
+									type="button"
+									onClick={leave}
+									aria-label={`Back from ${category.title}`}
+									className="d:if fs:0 ai:c g:1 h:6 px:2 bc:border bg:transparent h:bg:hover c:ink/80 bw:1 br:lg fs:sm fv:oc:ink fv:ow:2"
+								>
+									<NavArrowLeft className="w:3 h:3" />
+									{category.title}
+								</Button>
+							)}
+							<Input
+								ref={inputRef}
+								type="text"
+								aria-label="Search the docs"
+								placeholder={
+									category ? `Search ${category.title}` : "Search the docs"
+								}
+								value={query}
+								onChange={(e) => {
+									setQuery(e.target.value);
+									setSelectedIndex(0);
+								}}
+								autoFocus
+								className="f:1 min-w:0 bg:transparent c:ink os:none fs:md @md:fs:sm"
+							/>
+							<Dialog.Close
+								aria-label="Close search"
+								className="d:if fs:0 ai:c jc:c h:5 px:1 bc:border bg:transparent c:ink/60 bw:1 br:sm fs:xs fv:oc:ink fv:ow:2"
+							>
+								Esc
+							</Dialog.Close>
+						</div>
+
+						<div className="d:f f:1 min-h:0 o:h @md:br:lg @md:bg:page @md:bw:1 @md:bc:border @md:bs-o:raised">
+							<Scroller
+								viewportRef={listRef}
+								viewportClassName="p:r px:2 py:2"
+								className="f:1 min-h:0 min-w:0"
+							>
+								<Glide
+									selector="[data-search-item][data-selected]"
+									at={`${selectedIndex} ${category?.title} ${query} ${browsing}`}
+									className="bg:hover br:lg"
+								/>
+								{browsing &&
+									categories.map((section, at) => {
+										const selected = selectedIndex === at;
+										return (
+											<div key={section.title}>
+												<Button
+													data-search-item
+													type="button"
+													onClick={() => {
+														setSelectedIndex(at);
+														enter(section);
+													}}
+													onMouseEnter={() => setSelectedIndex(at)}
+													data-selected={selected || undefined}
+													className={rowClass}
+												>
+													<span className="f:1 c:ink fs:sm">
+														{section.title}
+													</span>
+													<span className="d:f ai:c g:2 c:ink/60 fs:sm">
+														{section.pages.length}
+														<NavArrowRight
+															className={`w:4 h:4 ${selected ? "" : "@md:o:0"}`}
+														/>
+													</span>
+												</Button>
+											</div>
+										);
+									})}
+
+								{!searching && category && (
+									<>
+										<div className={LABEL}>
+											{category.title} · {category.pages.length}
+										</div>
+										{category.pages.map((page) => row(page))}
+									</>
+								)}
+
+								{searching &&
+									order.map((group) => {
+										const items = groupedResults[group];
+										if (!items || items.length === 0) return null;
+
+										if (group === "colors") {
+											return (
+												<div key={group} className="mb:2">
+													<div className={LABEL}>{CATEGORY_LABELS[group]}</div>
+													<div className="d:g g:1 px:1 gtc:6 @sm:gtc:8">
+														{items.map((item) => {
+															rowIndex++;
+															const current = rowIndex;
+															const selected = selectedIndex === current;
+															return (
+																<Button
+																	key={item.title}
+																	data-search-item
+																	type="button"
+																	aria-label={`${item.title}, ${item.description}`}
+																	onClick={() => {
+																		setSelectedIndex(current);
+																		copy(item);
+																	}}
+																	onMouseEnter={() => setSelectedIndex(current)}
+																	data-selected={selected || undefined}
+																	className="p:r d:f fd:c g:1 p:1 bw:1 bc:transparent br:lg bg:transparent c:p"
+																>
+																	<span
+																		className={`d:b h:8 ${SWATCH}`}
+																		style={swatchStyle(item.color ?? "")}
+																	/>
+																	<span className="c:ink/60 fs:xs">
+																		{copiedColor === item.title
+																			? "Copied"
+																			: item.title.replace(/^.*\s(?=\d+$)/, "")}
+																	</span>
+																</Button>
+															);
+														})}
+													</div>
+												</div>
+											);
+										}
+
+										return (
+											<div key={group} className="mb:2">
+												<div className={LABEL}>{CATEGORY_LABELS[group]}</div>
+												{items.map((item) => row(item))}
+											</div>
+										);
+									})}
+
+								{searching && rows.length === 0 && (
+									<div className="px:4 py:8 c:ink/60 ta:c fs:md">
+										No results for "{query}"
+										{category ? ` in ${category.title}` : ""}
+									</div>
+								)}
+							</Scroller>
+						</div>
+					</Dialog.Popup>
+				</div>
+			</Dialog.Portal>
+		</Dialog.Root>
+	);
+}
+
+// The item an arrow key lands on, found by where the items sit, so the
+// swatch grid moves like a grid and the lists like lists.
+function step(list: HTMLElement | null, from: number, key: string) {
+	const items = list?.querySelectorAll<HTMLElement>("[data-search-item]");
+	const here = items?.[from]?.getBoundingClientRect();
+	if (!items || !here) return null;
+	const boxes = [...items].map((item, at) => ({
+		at,
+		box: item.getBoundingClientRect(),
+	}));
+	const centre = (box: DOMRect) => box.left + box.width / 2;
+	const row = (box: DOMRect) => Math.abs(box.top - here.top) < 2;
+
+	if (key === "ArrowLeft" || key === "ArrowRight") {
+		const left = key === "ArrowLeft";
+		const side = boxes.filter(
+			({ box }) =>
+				row(box) && (left ? box.left < here.left : box.left > here.left),
+		);
+		if (side.length === 0) return from;
+		return side.reduce((best, item) =>
+			Math.abs(centre(item.box) - centre(here)) <
+			Math.abs(centre(best.box) - centre(here))
+				? item
+				: best,
+		).at;
+	}
+
+	const down = key === "ArrowDown";
+	const beyond = boxes.filter(({ box }) =>
+		down ? box.top > here.top + 2 : box.top < here.top - 2,
+	);
+	if (beyond.length === 0) return from;
+	const edge = down
+		? Math.min(...beyond.map(({ box }) => box.top))
+		: Math.max(...beyond.map(({ box }) => box.top));
+	const line = beyond.filter(({ box }) => Math.abs(box.top - edge) < 2);
+	return line.reduce((best, item) =>
+		Math.abs(centre(item.box) - centre(here)) <
+		Math.abs(centre(best.box) - centre(here))
+			? item
+			: best,
+	).at;
+}
