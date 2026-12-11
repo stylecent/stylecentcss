@@ -8,7 +8,7 @@ description: Configure Stylecent for your project.
 Use the Stylecent CLI to generate production-ready styles.
 
 ```bash
-pnpm add stylecent -D
+pnpm add stylecentcss -D
 ```
 
 ## Setting up a project
@@ -16,13 +16,13 @@ pnpm add stylecent -D
 Initialize a configuration file in your project.
 
 ```bash
-pnpm dlx stylecent init
+pnpm dlx stylecentcss init
 ```
 
 Creates `stylecent.config.mjs` at your project root, read by the CLI & both plugins.
 
 ```mjs title="stylecent.config.mjs" mark={4-5}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   source: ["./src/**/*.{js,jsx,ts,tsx,mdx,html}"],
@@ -35,7 +35,7 @@ export default defineConfig({
 Use glob patterns to include subfolders & specific file types.
 
 ```mjs title="stylecent.config.mjs" mark={4}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   source: ["./src/**/*.html"],
@@ -52,7 +52,7 @@ Specifies the output path for the compiled CSS file.
 </Note>
 
 ```mjs title="stylecent.config.mjs" mark={4}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   output: "./src/styles.css",
@@ -64,7 +64,7 @@ export default defineConfig({
 Determines whether to include base styles normalization.
 
 ```mjs title="stylecent.config.mjs" mark={4}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   normalize: true, // default: true
@@ -80,7 +80,7 @@ Extends or overrides default design tokens.
 Add color families. Each gets shades `1` to `12` unless you write them out.
 
 ```mjs title="stylecent.config.mjs" mark={4-12}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   theme: {
@@ -96,7 +96,7 @@ export default defineConfig({
 ```
 
 ```mjs title="stylecent.config.mjs" mark={6}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   theme: {
@@ -112,7 +112,7 @@ export default defineConfig({
 Define custom media query breakpoints or override existing ones.
 
 ```mjs title="stylecent.config.mjs" mark={4-13}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   theme: {
@@ -133,7 +133,7 @@ export default defineConfig({
 Name your own variants for attributes your components set. Each name becomes a prefix like `h:`. See [States](/docs/states).
 
 ```mjs title="stylecent.config.mjs" mark={4-7}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   theme: {
@@ -149,7 +149,7 @@ export default defineConfig({
 Add font stacks, each an `ff:` class. See [Font Family](/docs/font-family).
 
 ```mjs title="stylecent.config.mjs" mark={4-7}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   theme: {
@@ -165,7 +165,7 @@ export default defineConfig({
 Add keyframes, each an `an:` class. See [Animation Name](/docs/animation-name).
 
 ```mjs title="stylecent.config.mjs" mark={4-7}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   theme: {
@@ -181,7 +181,7 @@ export default defineConfig({
 Add easing curves, each a `ttf:` & an `atf:` class. See [Transition Timing Function](/docs/transition-timing-function).
 
 ```mjs title="stylecent.config.mjs" mark={4-7}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   theme: {
@@ -197,7 +197,7 @@ export default defineConfig({
 Add shadows, each a `bs-o:` class. A shadow can stack several layers & use `light-dark()` for its colors. See [Box Shadow](/docs/box-shadow).
 
 ```mjs title="stylecent.config.mjs" mark={4-7}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   theme: {
@@ -218,7 +218,7 @@ Classes to generate even when no file contains them, such as one built at runtim
 </Note>
 
 ```mjs title="stylecent.config.mjs" mark={4}
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   safelist: ["bg:red", "c:white", "fw:700"],
@@ -259,7 +259,7 @@ First, you'll need a `stylecent.config.mjs` file. If there is none, run `stylece
 Compile your Stylecent files once.
 
 ```bash
-pnpm dlx stylecent build
+pnpm dlx stylecentcss build
 ```
 
 ### Watch
@@ -267,7 +267,7 @@ pnpm dlx stylecent build
 Watch for file changes & recompile automatically.
 
 ```bash
-pnpm dlx stylecent watch
+pnpm dlx stylecentcss watch
 ```
 
 ## Lint
@@ -364,7 +364,7 @@ Skip a single line with a comment:
 `stylecent lint` scans your source files from your configuration and lists every class that it does not recognize.
 
 ```bash
-pnpm dlx stylecent lint
+pnpm dlx stylecentcss lint
 ```
 
 ```text

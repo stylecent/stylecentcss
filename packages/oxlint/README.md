@@ -30,7 +30,7 @@ The plugin uses the ESLint plugin format, which is what Oxlint loads, so ESLint 
 | `no-unknown-classes` | A class Stylecent does not generate, such as `bg:redd-5`, with the closest class that exists.                                                                         |
 | `no-inline-styles`   | A property in a `style` object that a Stylecent utility writes, with the class for the same declaration, such as `d:f` for `display: "flex"`. Custom properties pass. |
 
-Both rules read `className` and `class`, and the arguments of `cn`, `cx`, `clsx`, `classNames` and `merge` from `stylecent/merge`.
+Both rules read `className` and `class`, and the arguments of `cn`, `cx`, `clsx`, `classNames` and `merge` from `stylecentcss/merge`.
 
 ### Options
 
@@ -48,7 +48,7 @@ Every rule takes `allow` and `message`.
 
 Skip one line with `// oxlint-disable-next-line stylecent/no-unknown-classes`.
 
-For a one-off check without a linter, run `stylecent lint` from the `stylecent` package.
+For a one-off check without a linter, run `stylecent lint` from the `stylecentcss` package.
 
 ## Documentation
 

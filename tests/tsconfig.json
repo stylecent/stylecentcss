@@ -8,7 +8,7 @@
 			"@stylecent/oxlint": ["../packages/oxlint/src"],
 			"@stylecent/postcss": ["../packages/postcss/src"],
 			"@stylecent/vite": ["../packages/vite/src"],
-			"stylecent/*": ["../packages/cli/src/*"],
+			"stylecentcss/*": ["../packages/cli/src/*"],
 			"@/*": ["../packages/core/src/*"]
 		},
 		"types": ["vite-plus/test/globals", "node"]

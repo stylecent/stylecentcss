@@ -1,4 +1,4 @@
-import { defineConfig } from "stylecent";
+import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
 	source: ["./src/**/*.{ts,tsx,mdx,mjs}"],

@@ -293,7 +293,7 @@ importers:
       remark-stringify:
         specifier: ^11.0.0
         version: 11.0.0
-      stylecent:
+      stylecentcss:
         specifier: workspace:*
         version: link:../../packages/cli
       unified:

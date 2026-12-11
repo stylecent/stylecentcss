@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { validateClasses } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
-import { extractClasses, lintProject } from "stylecent/services/lint";
+import { extractClasses, lintProject } from "stylecentcss/services/lint";
 
 const fixtureDir = join(__dirname, "fixtures", "lint-app");
 

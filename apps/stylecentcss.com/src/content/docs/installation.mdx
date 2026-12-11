@@ -14,7 +14,7 @@ Use the `@stylecent/vite` plugin with Vite & Vite-based frameworks like SvelteKi
 <Stepper>
   <Step title="Install Stylecent">
     ```bash
-    pnpm add stylecent @stylecent/vite -D
+    pnpm add stylecentcss @stylecent/vite -D
     ```
   </Step>
 
@@ -36,7 +36,7 @@ Use the `@stylecent/vite` plugin with Vite & Vite-based frameworks like SvelteKi
     Specify the locations/paths of your project files in the config file.
 
     ```mjs title="stylecent.config.mjs" mark={4}
-    import { defineConfig } from "stylecent";
+    import { defineConfig } from "stylecentcss";
 
     export default defineConfig({
       source: ["./src/**/*.{ts,tsx}"],
@@ -62,7 +62,7 @@ Use the `@stylecent/postcss` plugin with any build that runs PostCSS, Turbopack 
 <Stepper>
   <Step title="Install Stylecent">
     ```bash
-    pnpm add stylecent @stylecent/postcss -D
+    pnpm add stylecentcss @stylecent/postcss -D
     ```
   </Step>
 
@@ -83,7 +83,7 @@ Use the `@stylecent/postcss` plugin with any build that runs PostCSS, Turbopack 
     Specify the locations/paths of your project files in the config file.
 
     ```mjs title="stylecent.config.mjs" mark={4}
-    import { defineConfig } from "stylecent";
+    import { defineConfig } from "stylecentcss";
 
     export default defineConfig({
       source: ["./src/**/*.{ts,tsx}"],
@@ -133,7 +133,7 @@ Prefer generating a plain CSS file? Install Stylecent with your favorite package
 <Stepper>
   <Step title="Install Stylecent">
     ```bash
-    pnpm add stylecent -D
+    pnpm add stylecentcss -D
     ```
   </Step>
 
@@ -141,7 +141,7 @@ Prefer generating a plain CSS file? Install Stylecent with your favorite package
     Create a configuration file in your project.
 
     ```bash
-    pnpm dlx stylecent init
+    pnpm dlx stylecentcss init
     ```
 
   </Step>
@@ -150,7 +150,7 @@ Prefer generating a plain CSS file? Install Stylecent with your favorite package
     Specify the locations/paths of your project files in the config file.
 
     ```mjs title="stylecent.config.mjs" mark={4-5}
-    import { defineConfig } from "stylecent";
+    import { defineConfig } from "stylecentcss";
 
     export default defineConfig({
       source: ["./src/**/*.{ts,tsx}"],
@@ -164,7 +164,7 @@ Prefer generating a plain CSS file? Install Stylecent with your favorite package
     Start using Stylecent classes, then generate your styles.
 
     ```bash
-    pnpm dlx stylecent build
+    pnpm dlx stylecentcss build
     ```
 
   </Step>

@@ -2,7 +2,7 @@ import type { Utility } from "@stylecent/core";
 import { coreUtils } from "@stylecent/core";
 import { generator } from "@stylecent/nitro";
 import { describe, expect, it } from "vite-plus/test";
-import { merge } from "stylecent/merge";
+import { merge } from "stylecentcss/merge";
 
 describe("Check for class name collisions", () => {
 	it("should not have any class name collisions", () => {

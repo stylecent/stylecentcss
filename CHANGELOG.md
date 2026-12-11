@@ -9,4 +9,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- The first release: `stylecent`, `@stylecent/core`, `@stylecent/nitro`, `@stylecent/postcss`, `@stylecent/vite` & `@stylecent/oxlint`.
+- The first release: `stylecentcss`, `@stylecent/core`, `@stylecent/nitro`, `@stylecent/postcss`, `@stylecent/vite` & `@stylecent/oxlint`.

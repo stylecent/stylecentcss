@@ -19,7 +19,7 @@ export function GET() {
 		"",
 		...SYNTAX,
 		"",
-		"Check your work: `pnpm dlx stylecent lint` reports every class Stylecent does not",
+		"Check your work: `pnpm dlx stylecentcss lint` reports every class Stylecent does not",
 		"generate, with the closest one that exists. In a project that uses Oxlint, the",
 		"`@stylecent/oxlint` plugin reports the same in the editor. Both read the generator",
 		"itself, so they are authoritative on whether a class exists. Prefer them over",

@@ -28,8 +28,8 @@ of your rules file: CLAUDE.md, AGENTS.md or GEMINI.md.
 Or install it yourself:
 
 ```bash
-pnpm add stylecent -D
-pnpm dlx stylecent init
+pnpm add stylecentcss -D
+pnpm dlx stylecentcss init
 ```
 
 ## Agent skill
@@ -40,16 +40,16 @@ npx skills add stylecent/stylecentcss
 
 ## Workspace
 
-| Folder                                           | Contents                                   |
-| ------------------------------------------------ | ------------------------------------------ |
-| [`packages/cli`](packages/cli)                   | `stylecent`, the CLI and `stylecent/merge` |
-| [`packages/core`](packages/core)                 | `@stylecent/core`, the utility definitions |
-| [`packages/nitro`](packages/nitro)               | `@stylecent/nitro`, the CSS generator      |
-| [`packages/vite`](packages/vite)                 | `@stylecent/vite`, the Vite plugin         |
-| [`packages/postcss`](packages/postcss)           | `@stylecent/postcss`, the PostCSS plugin   |
-| [`packages/oxlint`](packages/oxlint)             | `@stylecent/oxlint`, lint rules for Oxlint |
-| [`apps/stylecentcss.com`](apps/stylecentcss.com) | The documentation site                     |
-| [`skills/stylecent`](skills/stylecent)           | The agent skill                            |
+| Folder                                           | Contents                                         |
+| ------------------------------------------------ | ------------------------------------------------ |
+| [`packages/cli`](packages/cli)                   | `stylecentcss`, the CLI and `stylecentcss/merge` |
+| [`packages/core`](packages/core)                 | `@stylecent/core`, the utility definitions       |
+| [`packages/nitro`](packages/nitro)               | `@stylecent/nitro`, the CSS generator            |
+| [`packages/vite`](packages/vite)                 | `@stylecent/vite`, the Vite plugin               |
+| [`packages/postcss`](packages/postcss)           | `@stylecent/postcss`, the PostCSS plugin         |
+| [`packages/oxlint`](packages/oxlint)             | `@stylecent/oxlint`, lint rules for Oxlint       |
+| [`apps/stylecentcss.com`](apps/stylecentcss.com) | The documentation site                           |
+| [`skills/stylecent`](skills/stylecent)           | The agent skill                                  |
 
 ## Contributing
 

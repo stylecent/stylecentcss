@@ -1,6 +1,6 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type * as React from "react";
-import { merge } from "stylecent/merge";
+import { merge } from "stylecentcss/merge";
 
 interface TabsProps extends React.ComponentProps<typeof BaseTabs.Root> {
 	defaultValue?: string;

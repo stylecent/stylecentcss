@@ -15,7 +15,7 @@ export function configSource(cwd = process.cwd()): string {
 	);
 	const output = `./${dirs[0] ?? "src"}/styles.css`;
 
-	return `import { defineConfig } from "stylecent";
+	return `import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
   source: [${globs.join(", ")}],

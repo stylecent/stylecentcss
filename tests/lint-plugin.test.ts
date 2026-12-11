@@ -77,9 +77,9 @@ describe("stylecent/no-unknown-classes", () => {
 		expect(named(messages)).toEqual(["fw:66", "zz:9", "qq:1", "xx:2", "yy:3"]);
 	});
 
-	it("should read merge only when it comes from stylecent/merge", () => {
+	it("should read merge only when it comes from stylecentcss/merge", () => {
 		const messages = lint(
-			"import { merge as m } from 'stylecent/merge';\n" +
+			"import { merge as m } from 'stylecentcss/merge';\n" +
 				"import merge from 'lodash.merge';\n" +
 				"m('p:4 qq:1');\n" +
 				"merge({}, { notAClass: 1 });",

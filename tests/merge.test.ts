@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
-import { merge } from "stylecent/merge";
+import { merge } from "stylecentcss/merge";
 import {
 	buildMap,
 	format,

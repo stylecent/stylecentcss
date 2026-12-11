@@ -1,6 +1,6 @@
 ---
 name: stylecent
-description: Write Stylecent classes correctly. Use when a project depends on `stylecent`, has a `stylecent.config.mjs`, or uses classes such as `d:f`, `p:4`, `bg:indigo-7` or `h:bg:red`. Triggers on "Stylecent", "stylecent", "style this with Stylecent", "stylecent lint", and on editing `className` in a project that styles with Stylecent.
+description: Write Stylecent classes correctly. Use when a project depends on `stylecentcss`, has a `stylecent.config.mjs`, or uses classes such as `d:f`, `p:4`, `bg:indigo-7` or `h:bg:red`. Triggers on "Stylecent", "stylecent", "style this with Stylecent", "stylecent lint", and on editing `className` in a project that styles with Stylecent.
 license: MIT
 ---
 

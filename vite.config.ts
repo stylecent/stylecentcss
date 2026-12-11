@@ -50,7 +50,7 @@ export default defineConfig({
 				import.meta.dirname,
 				"./packages/core/src",
 			),
-			stylecent: path.resolve(import.meta.dirname, "./packages/cli/src"),
+			stylecentcss: path.resolve(import.meta.dirname, "./packages/cli/src"),
 			"@stylecent/nitro": path.resolve(
 				import.meta.dirname,
 				"./packages/nitro/src",

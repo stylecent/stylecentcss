@@ -216,7 +216,7 @@ const noUnknownClasses: Rule = {
 	create(context) {
 		const rule = policy(context);
 		const found: { name: string; node: Node }[] = [];
-		// `merge` is a common name, so it counts only when imported from stylecent/merge
+		// `merge` is a common name, so it counts only when imported from stylecentcss/merge
 		const merges = new Set<string>();
 		const collect = (value: Node | undefined) => {
 			for (const part of stringsIn(value)) {
@@ -232,7 +232,7 @@ const noUnknownClasses: Rule = {
 				if (CLASS_ATTRIBUTES.has(name)) collect(node.value as Node);
 			},
 			ImportDeclaration(node) {
-				if ((node.source as Node).value !== "stylecent/merge") return;
+				if ((node.source as Node).value !== "stylecentcss/merge") return;
 				for (const specifier of node.specifiers as Node[]) {
 					merges.add((specifier.local as Node).name as string);
 				}

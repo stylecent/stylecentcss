@@ -11,8 +11,8 @@ CSS.
 ## Installation
 
 ```bash
-pnpm add stylecent -D
-pnpm dlx stylecent init
+pnpm add stylecentcss -D
+pnpm dlx stylecentcss init
 ```
 
 ## Commands

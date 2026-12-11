@@ -60,7 +60,7 @@ export function agentRules(): string {
 		"",
 		"## Check",
 		"",
-		"- After editing classes, run `pnpm dlx stylecent lint`. It lists every class Stylecent does not generate, with the closest one that exists. Use the suggestion; do not keep a class it reports.",
+		"- After editing classes, run `pnpm dlx stylecentcss lint`. It lists every class Stylecent does not generate, with the closest one that exists. Use the suggestion; do not keep a class it reports.",
 		"- In a project that uses Oxlint, the `@stylecent/oxlint` rules report the same in the editor, and `no-inline-styles` names the class for a property set in `style`.",
 		`- Every utility has a page named after its CSS property, as plain text: ${SITE}/docs/justify-content.md. The index is ${SITE}/llms.txt.`,
 		"",
