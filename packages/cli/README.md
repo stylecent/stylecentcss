@@ -1,14 +1,22 @@
-# stylecent
+# stylecentcss
 
 The lightest CSS your agent will ever write
 
-`d:f` is `display: flex`. `jc:sb` is `justify-content: space-between`. Initials
-of the property, initials of the value, drawn from a fixed scale rather than
-arbitrary values. There is an abbreviation table to learn, described in
-[the naming rule](https://stylecentcss.com/docs/naming), and what you learn is
-CSS.
+Let your agent write the styles while Stylecent ships them as one lightweight stylesheet with the full power of atomic CSS.
 
-## Installation
+## Hand it to your agent
+
+Paste this into Claude Code, Codex or Gemini CLI at the project root:
+
+```text
+Set up Stylecent in this project.
+Follow https://stylecentcss.com/docs/installation.md
+and pick the Vite plugin, PostCSS or the CLI to match the build.
+Then add https://stylecentcss.com/agents.md to the end
+of your rules file: CLAUDE.md, AGENTS.md or GEMINI.md.
+```
+
+## Setting it up by hand
 
 ```bash
 pnpm add stylecentcss -D
@@ -17,10 +25,10 @@ pnpm dlx stylecentcss init
 
 ## Commands
 
-- `init`: Initialize configuration file.
-- `build`: Build styles once.
-- `watch`: Build styles continuously.
-- `lint`: Report classes Stylecent does not generate. `--allow "a,b"` skips your own classes.
+- `init`: Create `stylecent.config.mjs`.
+- `build`: Build the stylesheet once.
+- `watch`: Rebuild it as files change.
+- `lint`: Report classes Stylecent does not generate, with the closest one that exists. `--allow "a,b"` skips your own classes.
 
 ## Documentation
 
