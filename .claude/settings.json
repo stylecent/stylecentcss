@@ -3,5 +3,11 @@
 	"attribution": {
 		"commit": "",
 		"pr": ""
+	},
+	"env": {
+		"GIT_AUTHOR_NAME": "Renildo Pereira",
+		"GIT_AUTHOR_EMAIL": "rrenildopereiraa@proton.me",
+		"GIT_COMMITTER_NAME": "Renildo Pereira",
+		"GIT_COMMITTER_EMAIL": "rrenildopereiraa@proton.me"
 	}
 }
