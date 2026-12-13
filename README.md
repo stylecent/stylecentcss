@@ -13,7 +13,7 @@ Let your agent write the styles while Stylecent ships them as one lightweight st
 
 [Get started](https://www.stylecentcss.com/docs/get-started) • [Documentation](https://www.stylecentcss.com/docs/installation)
 
-## Get started
+## Hand it to your agent
 
 Paste this into Claude Code, Codex or Gemini CLI at the project root:
 
@@ -25,18 +25,36 @@ Then add https://stylecentcss.com/agents.md to the end
 of your rules file: CLAUDE.md, AGENTS.md or GEMINI.md.
 ```
 
-Or install it yourself:
+Your agent installs Stylecent, learns its rules and writes the styles from then on.
+
+## Teach it once
+
+An agent that loads skills learns Stylecent from the skill:
+
+```bash
+npx skills add stylecent/stylecentcss
+```
+
+Or add [agents.md](https://www.stylecentcss.com/agents.md) to the rules file your agent already reads.
+
+## Check its work
+
+Every class your agent writes is checked against what Stylecent generates, with the closest match for any it gets wrong:
+
+```bash
+pnpm dlx stylecentcss lint
+```
+
+The rules tell the agent to run it, and it belongs in CI too. In an editor, [`@stylecent/oxlint`](packages/oxlint) reports the same as you type.
+
+## Setting it up by hand
 
 ```bash
 pnpm add stylecentcss -D
 pnpm dlx stylecentcss init
 ```
 
-## Agent skill
-
-```bash
-npx skills add stylecent/stylecentcss
-```
+[Installation](https://www.stylecentcss.com/docs/installation) covers Vite, PostCSS & the CLI.
 
 ## Workspace
 
