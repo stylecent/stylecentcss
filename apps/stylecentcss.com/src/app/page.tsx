@@ -32,12 +32,9 @@ export default function Home() {
 							Let your agent write the styles while Stylecent ships them as one
 							lightweight stylesheet with the full power of atomic CSS
 						</p>
-						<div className="d:f fd:c g:2 @lg:ai:fs">
+						<div className="d:f fd:c @lg:ai:fs">
 							<HotkeyLink href="/docs/get-started" hotkey="G" primary>
 								Get started
-							</HotkeyLink>
-							<HotkeyLink href="/docs/installation" hotkey="D">
-								Read the docs
 							</HotkeyLink>
 						</div>
 					</div>
