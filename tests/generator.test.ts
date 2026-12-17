@@ -419,6 +419,17 @@ describe("hover", () => {
 	});
 });
 
+describe("odd and even", () => {
+	it("give :nth-child an argument", () => {
+		expect(css("odd:o:0")).toContain(".odd\\:o\\:0:nth-child(odd)");
+		expect(css("even:o:0")).toContain(".even\\:o\\:0:nth-child(even)");
+	});
+
+	it("leave no bare :nth-child", () => {
+		expect(invalid(["nc:o:0"])).toEqual(["nc:o:0"]);
+	});
+});
+
 describe("font-variant-numeric", () => {
 	it.each([
 		["fvn:tn", "font-variant-numeric: tabular-nums;"],
