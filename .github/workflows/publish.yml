@@ -1,4 +1,4 @@
-name: Publish
+name: Publish packages to npm
 
 on:
   workflow_dispatch:

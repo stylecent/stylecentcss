@@ -1,4 +1,4 @@
-name: Release
+name: Draft GitHub release
 
 # run from the Actions tab once the version bump is on main; it drafts the
 # GitHub release from CHANGELOG.md, and publishing the draft runs publish.yml
