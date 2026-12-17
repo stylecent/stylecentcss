@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `nc:` is replaced by `odd:` and `even:`, which emit `:nth-child(odd)` and `:nth-child(even)`.
+- `nc:` is replaced by `nco:` and `nce:`, which emit `:nth-child(odd)` and `:nth-child(even)`.
 
 ## [1.0.1]
 

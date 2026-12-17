@@ -419,10 +419,10 @@ describe("hover", () => {
 	});
 });
 
-describe("odd and even", () => {
+describe("nco and nce", () => {
 	it("give :nth-child an argument", () => {
-		expect(css("odd:o:0")).toContain(".odd\\:o\\:0:nth-child(odd)");
-		expect(css("even:o:0")).toContain(".even\\:o\\:0:nth-child(even)");
+		expect(css("nco:o:0")).toContain(".nco\\:o\\:0:nth-child(odd)");
+		expect(css("nce:o:0")).toContain(".nce\\:o\\:0:nth-child(even)");
 	});
 
 	it("leave no bare :nth-child", () => {
