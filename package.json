@@ -13,7 +13,7 @@
 	"author": "Renildo Pereira",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/stylecent/stylecentcss.git"
+		"url": "git+https://github.com/stylecent/stylecentcss.com.git"
 	},
 	"scripts": {
 		"build": "pnpm -r --filter \"./packages/*\" build",

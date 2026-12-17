@@ -46,7 +46,7 @@ export default function LandingHeader() {
 						<Search className="w:4 h:4" />
 					</Button>
 					<a
-						href="https://github.com/stylecent/stylecentcss"
+						href="https://github.com/stylecent/stylecentcss.com"
 						aria-label="GitHub"
 						className={SQUARE}
 					>

@@ -32,7 +32,7 @@ Your agent installs Stylecent, learns its rules and writes the styles from then 
 An agent that loads skills learns Stylecent from the skill:
 
 ```bash
-npx skills add stylecent/stylecentcss
+npx skills add stylecent/stylecentcss.com
 ```
 
 Or add [agents.md](https://www.stylecentcss.com/agents.md) to the rules file your agent already reads.

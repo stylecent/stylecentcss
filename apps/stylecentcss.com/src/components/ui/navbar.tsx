@@ -40,7 +40,7 @@ export default function Navbar({ className, menu }: NavbarProps) {
 						<div className="d:f ai:c g:3">
 							<HomeMark className="fs:lg fw:600 c:ink" />
 							<a
-								href="https://github.com/stylecent/stylecentcss/releases"
+								href="https://github.com/stylecent/stylecentcss.com/releases"
 								aria-label={`Version ${ver}, release notes`}
 								className="d:if ai:c h:6 px:2 br:9999 bg:hover ff:m fs:xs c:ink/70 td:none h:bg:press h:c:ink fv:oc:ink fv:ow:2"
 							>
@@ -70,7 +70,7 @@ export default function Navbar({ className, menu }: NavbarProps) {
 
 						<div className="d:f ai:c jc:fe g:2">
 							<a
-								href="https://github.com/stylecent/stylecentcss"
+								href="https://github.com/stylecent/stylecentcss.com"
 								aria-label="GitHub"
 								className={`d:none @lg:d:f ai:c jc:c w:9 h:9 ${SECONDARY}`}
 							>
