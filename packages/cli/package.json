@@ -1,6 +1,6 @@
 {
 	"name": "stylecentcss",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "The lightest CSS your agent will ever write",
 	"keywords": [
 		"css-framework",
