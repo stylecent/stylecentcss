@@ -29,7 +29,7 @@ interface Props {
 	onClose: () => void;
 }
 
-// Base UI's sheet motion; the notes, "Phone menu", has the reasoning. It moves by transform, the one tp:t animates
+// Base UI's sheet motion; ARCHITECTURE.md, "Phone menu", has the reasoning. It moves by transform, the one tp:t animates
 const MOTION = {
 	"--sheet-ease": "cubic-bezier(0.32, 0.72, 0, 1)",
 	"--sheet-close": "calc(var(--drawer-swipe-strength, 1) * 400ms)",

@@ -1,4 +1,4 @@
-// one row per utility page, rendered by the docs route (the notes, "Utility pages")
+// one row per utility page, rendered by the docs route (ARCHITECTURE.md, "Utility pages")
 
 /**
  * @typedef {object} UtilityPage

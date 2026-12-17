@@ -38,7 +38,7 @@ const docs = defineCollection({
 export default defineConfig({
 	content: [docs],
 	hooks: {
-		// the collections import every page's MDX, so a client import must fail the build (the notes, "Menu bundle")
+		// the collections import every page's MDX, so a client import must fail the build (ARCHITECTURE.md, "Menu bundle")
 		writer: [
 			({ fileType, content }) => ({
 				content:
