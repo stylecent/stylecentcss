@@ -46,5 +46,3 @@ jobs:
         run: |
           pnpm -r --filter "./packages/*" exec pnpm pack --pack-destination "$RUNNER_TEMP/tarballs"
           for tarball in "$RUNNER_TEMP"/tarballs/*.tgz; do npm publish "$tarball"; done
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,6 +1,6 @@
 {
 	"name": "@stylecent/nitro",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Fast CSS generation for Stylecent",
 	"keywords": [
 		"css-framework",
@@ -12,7 +12,7 @@
 	"author": "Renildo Pereira",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/stylecent/stylecentcss.git",
+		"url": "git+https://github.com/stylecent/stylecentcss.com.git",
 		"directory": "packages/nitro"
 	},
 	"files": [
