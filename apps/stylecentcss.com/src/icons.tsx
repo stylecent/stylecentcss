@@ -27,7 +27,7 @@ import {
 	type IconProps,
 } from "@tabler/icons-react";
 
-// a 1.5 stroke: Tabler's 2 reads heavy at 16px. See the notes, "Icons at 16px".
+// a 1.5 stroke: Tabler's 2 reads heavy at 16px. See ARCHITECTURE.md, "Icons at 16px".
 const line = (Glyph: Icon) => {
 	const Line = (props: IconProps) => <Glyph stroke={1.5} {...props} />;
 	return Line;
