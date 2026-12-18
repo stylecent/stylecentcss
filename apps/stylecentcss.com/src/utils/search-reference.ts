@@ -21,6 +21,9 @@ const plain = (text: string) => text.replace(/`/g, "").trim();
 
 const heading = (line: string) => /^(#{2,4})\s+(.+?)\s*$/.exec(line);
 
+// a package run by dlx goes by its bin: `dlx stylecentcss lint` is `stylecent lint`
+const BIN: Record<string, string> = { stylecentcss: "stylecent" };
+
 // what a row belongs to, read from its section's code: a titled block names the
 // file ("stylecent.config.mjs"), a shell block the command ("stylecent lint")
 function contextOf(open: string, body: string[]): string | undefined {
@@ -28,7 +31,9 @@ function contextOf(open: string, body: string[]): string | undefined {
 	if (title) return title[1];
 	for (const line of body) {
 		const run = /(?:dlx|npx|bunx)\s+(\S+)(?:\s+([a-z][\w-]*))?/.exec(line);
-		if (run) return run[2] ? `${run[1]} ${run[2]}` : run[1];
+		if (!run) continue;
+		const bin = BIN[run[1]] ?? run[1];
+		return run[2] ? `${bin} ${run[2]}` : bin;
 	}
 	return undefined;
 }
