@@ -3,7 +3,7 @@ import type { SVGProps } from "react";
 /** The Stylecent mark: two overlapping sheets in the brand blue. */
 export default function Logomark(props: SVGProps<SVGSVGElement>) {
 	return (
-		<svg aria-hidden="true" viewBox="0 3 40 40" {...props}>
+		<svg aria-hidden="true" viewBox="0 4 40 40" {...props}>
 			<g className="f:mark">
 				<path
 					opacity={0.7}
