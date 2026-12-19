@@ -57,6 +57,9 @@
 - Sessions are cleared between PRs, so a new one starts by listing open PRs
   with a red check or an unanswered thread. It reports them and works on one
   only when told.
+- When a PR is merged or closed, or a task ends with no PR, end with one
+  line: "Safe to clear" when everything is pushed, merged or written in an
+  issue, or else what would be lost and how to keep it.
 - Verify an issue or a note against the code before acting on it. Most are
   right about the symptom and wrong about the cause.
 - A generated file opens with a comment naming the script that writes it.
