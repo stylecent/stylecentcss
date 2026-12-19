@@ -82,7 +82,7 @@ export default function OgImage({
 					fontWeight: 600,
 				}}
 			>
-				<svg viewBox="0 3 40 40" width={38} height={38}>
+				<svg viewBox="0 4 40 40" width={38} height={38}>
 					<g fill={mark}>
 						<path
 							opacity={0.7}
